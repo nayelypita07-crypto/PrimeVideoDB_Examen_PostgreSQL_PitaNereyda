@@ -1,0 +1,48 @@
+﻿@{ ViewData["Title"] = "Inicio"; }
+
+<div class="text-center py-4">
+    <h1 style="color:var(--accent); font-size:2.2rem; font-weight:700;">🎬 PrimeVideo</h1>
+    <p class="text-muted mt-2">Catálogo audiovisual — Proyecto ESPE</p>
+    <hr class="my-4" />
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <p class="mb-4">Bienvenido, <strong class="text-warning">@User.Identity.Name</strong></p>
+        <a asp-controller="Catalogo" asp-action="Index" class="btn btn-primary me-2">🎥 Ver Catálogo</a>
+        @if (User.IsInRole("Administrador"))
+        {
+            <a asp-controller="Reportes" asp-action="Index" class="btn btn-outline-warning me-2">📊 Reportes</a>
+            <a asp-controller="Admin" asp-action="Usuarios" class="btn btn-outline-info">👥 Usuarios</a>
+        }
+    }
+    else
+    {
+        <p class="text-muted mb-4">Inicia sesión para acceder al contenido.</p>
+        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary me-2">Iniciar sesión</a>
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-secondary">Registrarse</a>
+    }
+</div>
+
+<div class="row g-3 mt-2">
+    <div class="col-md-4">
+        <div class="card p-3 h-100">
+            <div class="text-center mb-2" style="font-size:2rem;">🎬</div>
+            <h6 class="text-center" style="color:var(--accent);">Catálogo completo</h6>
+            <p class="text-muted text-center small mb-0">500 títulos con filtros por título y tipo.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 h-100">
+            <div class="text-center mb-2" style="font-size:2rem;">🔐</div>
+            <h6 class="text-center" style="color:var(--accent);">Acceso seguro</h6>
+            <p class="text-muted text-center small mb-0">Identity con roles y autenticación multifactor TOTP.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 h-100">
+            <div class="text-center mb-2" style="font-size:2rem;">📊</div>
+            <h6 class="text-center" style="color:var(--accent);">Reportes LINQ</h6>
+            <p class="text-muted text-center small mb-0">Distribución del catálogo y top años. Solo Administrador.</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,84 @@
+@model PrimeVideoApp.Data.PrimeVideoModels.Content
+@{ ViewData["Title"] = Model.Title; }
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary">← Volver al catálogo</a>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex align-items-center gap-3">
+        <div>
+            <h4 class="mb-1" style="color:var(--accent);">@Model.Title</h4>
+            @if (Model.ContentType == "MOVIE")
+            { <span class="badge bg-primary">🎬 Película</span> }
+            else if (Model.ContentType == "TV_SHOW")
+            { <span class="badge bg-success">📺 Serie</span> }
+            else
+            { <span class="badge bg-secondary">@Model.ContentType</span> }
+        </div>
+    </div>
+    <div class="card-body">
+
+        <div class="row g-4">
+            <div class="col-md-5">
+                <table class="table table-sm table-bordered mb-0">
+                    <tr><th style="width:40%">Año</th><td>@(Model.ReleaseYear?.ToString() ?? "—")</td></tr>
+                    <tr><th>Clasificación</th><td>@(Model.Rating ?? "—")</td></tr>
+                    <tr><th>Duración</th><td>@(Model.DurationText ?? "—")</td></tr>
+                    <tr><th>Fecha agregado</th><td>@(Model.DateAdded?.ToString("dd/MM/yyyy") ?? "—")</td></tr>
+                </table>
+            </div>
+            <div class="col-md-7">
+                @if (Model.Genres.Any())
+                {
+                    <p class="mb-2">
+                        <span class="text-muted small">Géneros: </span>
+                        @foreach (var g in Model.Genres)
+                        { <span class="badge bg-secondary me-1">@g.Name</span> }
+                    </p>
+                }
+                @if (Model.Countries.Any())
+                {
+                    <p class="mb-0">
+                        <span class="text-muted small">Países: </span>
+                        @foreach (var c in Model.Countries)
+                        { <span class="badge bg-secondary me-1">@c.Name</span> }
+                    </p>
+                }
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <hr />
+            <p class="text-muted small mb-1">Descripción</p>
+            <p>@Model.Description</p>
+        }
+
+        @if (Model.ContentPeople.Any())
+        {
+            <hr />
+            <div class="row g-3">
+                @{ var dirs = Model.ContentPeople.Where(cp => cp.Role == "DIRECTOR"); }
+                @{ var cast = Model.ContentPeople.Where(cp => cp.Role == "CAST").Take(10); }
+                @if (dirs.Any())
+                {
+                    <div class="col-md-5">
+                        <p class="text-muted small mb-1">Director(es)</p>
+                        @foreach (var d in dirs)
+                        { <div>@d.Person.Name</div> }
+                    </div>
+                }
+                @if (cast.Any())
+                {
+                    <div class="col-md-7">
+                        <p class="text-muted small mb-1">Reparto</p>
+                        @foreach (var c in cast)
+                        { <div>@c.Person.Name</div> }
+                    </div>
+                }
+            </div>
+        }
+
+    </div>
+</div>

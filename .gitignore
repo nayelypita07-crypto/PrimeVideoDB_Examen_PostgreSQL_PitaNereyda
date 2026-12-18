@@ -1,0 +1,43 @@
+## Build output
+bin/
+obj/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Rider
+.idea/
+
+## Publicación
+publish/
+out/
+
+## Paquetes NuGet locales
+*.nupkg
+.nuget/
+
+## Logs
+*.log
+logs/
+
+## Variables de entorno y secretos
+.env
+.env.*
+secrets.json
+appsettings.Production.json
+
+## Temporales
+*.tmp
+*.temp
+Thumbs.db
+.DS_Store
+
+## node_modules (por si acaso)
+node_modules/
+
+## User Secrets (solo se excluye el archivo local si lo hay)
+**/secrets.json

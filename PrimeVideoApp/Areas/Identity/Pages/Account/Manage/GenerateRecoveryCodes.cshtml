@@ -1,0 +1,27 @@
+@page
+@model PrimeVideoApp.Areas.Identity.Pages.Account.Manage.GenerateRecoveryCodesModel
+@{ ViewData["Title"] = "Códigos de recuperación"; }
+
+<h2 style="color:#00d4ff;">🔑 Códigos de recuperación 2FA</h2>
+
+@if (Model.RecoveryCodes?.Length > 0)
+{
+    <div class="alert alert-warning">
+        ⚠️ Guarda estos códigos en un lugar seguro. Solo se muestran una vez.
+    </div>
+    <div class="card p-3 mb-3" style="max-width:400px; font-family:monospace;">
+        @foreach (var code in Model.RecoveryCodes)
+        {
+            <div>@code</div>
+        }
+    </div>
+    <a asp-page="./TwoFactorAuthentication" class="btn btn-primary">Ir a 2FA</a>
+}
+else
+{
+    <form method="post">
+        <p>Genera nuevos códigos de recuperación para tu cuenta.</p>
+        <button type="submit" class="btn btn-warning">Generar nuevos códigos</button>
+        <a asp-page="./TwoFactorAuthentication" class="btn btn-outline-secondary ms-2">Cancelar</a>
+    </form>
+}

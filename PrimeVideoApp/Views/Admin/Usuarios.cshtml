@@ -1,0 +1,53 @@
+@model IEnumerable<PrimeVideoApp.Models.UsuarioRolViewModel>
+@{ ViewData["Title"] = "Gestión de Usuarios"; }
+
+<h2 class="page-title">👥 Gestión de Usuarios y Roles</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No hay usuarios registrados.</div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-hover table-bordered mb-0">
+                <thead>
+                    <tr>
+                        <th>Email / Usuario</th>
+                        <th>Roles asignados</th>
+                        <th style="width:130px;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@user.Email</strong>
+                                <div class="text-muted small">@user.UserName</div>
+                            </td>
+                            <td>
+                                @if (user.Roles.Any())
+                                {
+                                    @foreach (var rol in user.Roles)
+                                    {
+                                        <span class="badge @(rol == "Administrador" ? "bg-danger" : "bg-info text-dark") me-1">@rol</span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">Sin rol</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <a asp-action="AsignarRol" asp-route-userId="@user.UserId"
+                                   class="btn btn-sm btn-outline-warning">Gestionar</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

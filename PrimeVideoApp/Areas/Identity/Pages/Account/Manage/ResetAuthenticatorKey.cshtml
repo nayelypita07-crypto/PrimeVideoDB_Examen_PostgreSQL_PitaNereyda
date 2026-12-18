@@ -1,0 +1,13 @@
+@page
+@model PrimeVideoApp.Areas.Identity.Pages.Account.Manage.ResetAuthenticatorKeyModel
+@{ ViewData["Title"] = "Restablecer autenticador"; }
+
+<h2 style="color:#00d4ff;">🔄 Restablecer clave de autenticador</h2>
+<div class="alert alert-warning">
+    ⚠️ Si restableces la clave, tu app autenticadora actual dejará de funcionar.
+    Deberás volver a vincularla.
+</div>
+<form method="post">
+    <button type="submit" class="btn btn-danger">Restablecer</button>
+    <a asp-page="./TwoFactorAuthentication" class="btn btn-outline-secondary ms-2">Cancelar</a>
+</form>

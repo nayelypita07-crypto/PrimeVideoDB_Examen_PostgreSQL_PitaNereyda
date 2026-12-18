@@ -1,0 +1,77 @@
+@{ ViewData["Title"] = "Reportes LINQ"; }
+
+<h2 class="page-title">📊 Reportes del Catálogo</h2>
+
+<div class="row g-4">
+
+    <!-- Reporte A -->
+    <div class="col-md-5">
+        <div class="card h-100">
+            <div class="card-header">
+                <h6 class="mb-0">Reporte A — Distribución por tipo de contenido</h6>
+                <small class="text-muted">GroupBy(ContentType).Select(Count)</small>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover table-bordered mb-0">
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th class="text-end">Cantidad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in (dynamic)ViewBag.Distribucion)
+                        {
+                            <tr>
+                                <td>
+                                    @if (item.Tipo == "MOVIE")
+                                    { <span class="badge bg-primary">🎬 Película</span> }
+                                    else if (item.Tipo == "TV_SHOW")
+                                    { <span class="badge bg-success">📺 Serie</span> }
+                                    else
+                                    { <span class="badge bg-secondary">@item.Tipo</span> }
+                                </td>
+                                <td class="text-end"><strong>@item.Cantidad</strong></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reporte B -->
+    <div class="col-md-5">
+        <div class="card h-100">
+            <div class="card-header">
+                <h6 class="mb-0">Reporte B — Top 5 años con más contenido</h6>
+                <small class="text-muted">Where(year != null).GroupBy(year).OrderByDescending(Count).Take(5)</small>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover table-bordered mb-0">
+                    <thead>
+                        <tr>
+                            <th>Año</th>
+                            <th class="text-end">Cantidad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int rank = 1; }
+                        @foreach (var item in (dynamic)ViewBag.TopAnios)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="text-muted small me-2">#@rank</span>
+                                    <strong>@item.Anio</strong>
+                                </td>
+                                <td class="text-end"><strong>@item.Cantidad</strong></td>
+                            </tr>
+                            rank++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

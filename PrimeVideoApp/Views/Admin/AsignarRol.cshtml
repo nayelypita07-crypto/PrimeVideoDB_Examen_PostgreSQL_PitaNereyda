@@ -1,0 +1,46 @@
+@model PrimeVideoApp.Models.AsignarRolViewModel
+@{ ViewData["Title"] = "Asignar Rol"; }
+
+<div class="mb-3">
+    <a asp-action="Usuarios" class="btn btn-sm btn-outline-secondary">← Volver</a>
+</div>
+
+<h2 class="page-title">🔑 Gestionar roles</h2>
+
+<div class="card" style="max-width:460px;">
+    <div class="card-header">
+        <small class="text-muted">Usuario:</small>
+        <div class="text-warning">@Model.Email</div>
+    </div>
+    <div class="card-body">
+        <p class="text-muted small mb-1">Roles actuales:</p>
+        <div class="mb-3">
+            @if (Model.RolesActuales.Any())
+            {
+                @foreach (var r in Model.RolesActuales)
+                { <span class="badge bg-success me-1">@r</span> }
+            }
+            else
+            { <span class="text-muted small">Ninguno</span> }
+        </div>
+        <hr />
+        @foreach (var rol in Model.RolesDisponibles)
+        {
+            var tieneRol = Model.RolesActuales.Contains(rol);
+            <form method="post" asp-action="AsignarRol"
+                  class="d-flex align-items-center justify-content-between mb-2">
+                <input type="hidden" name="userId" value="@Model.UserId" />
+                <input type="hidden" name="rol" value="@rol" />
+                <input type="hidden" name="asignar" value="@(!tieneRol)" />
+                <span>
+                    @rol
+                    @if (tieneRol) { <span class="badge bg-success ms-1">activo</span> }
+                </span>
+                <button type="submit"
+                        class="btn btn-sm @(tieneRol ? "btn-outline-danger" : "btn-outline-success")">
+                    @(tieneRol ? "Quitar" : "Asignar")
+                </button>
+            </form>
+        }
+    </div>
+</div>

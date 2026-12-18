@@ -1,0 +1,91 @@
+@model IEnumerable<PrimeVideoApp.Data.PrimeVideoModels.Content>
+@{
+    ViewData["Title"] = "Catálogo";
+    var busqueda = ViewBag.Busqueda as string ?? "";
+    var tipoActual = ViewBag.Tipo as string ?? "";
+    var tipoOptions = ViewBag.TipoOptions as List<string> ?? new();
+}
+
+<h2 class="page-title">🎬 Catálogo de PrimeVideo</h2>
+
+<div class="card mb-4 p-3">
+    <form method="get" asp-action="Index" class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label">Buscar por título</label>
+            <input type="text" name="busqueda" value="@busqueda"
+                   class="form-control" placeholder="Ej: Zoo, Matrix..." />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Tipo de contenido</label>
+            <select name="tipo" class="form-select">
+                <option value="">— Todos —</option>
+                @foreach (var t in tipoOptions)
+                {
+                    <option value="@t" selected="@(t == tipoActual ? "selected" : null)">
+                        @(t == "MOVIE" ? "🎬 Película" : t == "TV_SHOW" ? "📺 Serie" : t)
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1">Buscar</button>
+            @if (!string.IsNullOrWhiteSpace(busqueda) || !string.IsNullOrWhiteSpace(tipoActual))
+            {
+                <a asp-action="Index" class="btn btn-outline-secondary">✕</a>
+            }
+        </div>
+    </form>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(busqueda) || !string.IsNullOrWhiteSpace(tipoActual))
+{
+    <p class="text-muted small mb-3">@Model.Count() resultado(s) encontrado(s)</p>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">No se encontraron resultados para los filtros aplicados.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Título</th>
+                    <th>Tipo</th>
+                    <th>Año</th>
+                    <th>Clasificación</th>
+                    <th>Duración</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="text-muted small">@item.Id</td>
+                        <td><strong>@item.Title</strong></td>
+                        <td>
+                            @if (item.ContentType == "MOVIE")
+                            { <span class="badge bg-primary">Película</span> }
+                            else if (item.ContentType == "TV_SHOW")
+                            { <span class="badge bg-success">Serie</span> }
+                            else
+                            { <span class="badge bg-secondary">@item.ContentType</span> }
+                        </td>
+                        <td>@(item.ReleaseYear?.ToString() ?? "—")</td>
+                        <td><span class="text-muted small">@(item.Rating ?? "—")</span></td>
+                        <td><span class="text-muted small">@(item.DurationText ?? "—")</span></td>
+                        <td>
+                            <a asp-action="Detalle" asp-route-id="@item.Id"
+                               class="btn btn-sm btn-outline-primary">Detalle</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="text-muted small">Total: @Model.Count() registros.</p>
+}

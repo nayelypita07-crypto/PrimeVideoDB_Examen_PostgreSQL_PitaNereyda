@@ -1,0 +1,55 @@
+@page
+@model PrimeVideoApp.Areas.Identity.Pages.Account.Manage.EnableAuthenticatorModel
+@{
+    ViewData["Title"] = "Configurar autenticador";
+}
+
+<h2 style="color:#00d4ff;">📱 Configurar aplicación autenticadora (TOTP)</h2>
+
+<div class="card p-4" style="max-width:600px;">
+    <h5 class="mb-3">Pasos para activar 2FA:</h5>
+    <ol>
+        <li class="mb-2">
+            Descarga una app autenticadora compatible con TOTP:<br />
+            <strong>Google Authenticator</strong> o <strong>Microsoft Authenticator</strong>
+        </li>
+        <li class="mb-2">
+            Escanea el código QR o ingresa la clave manualmente en tu app:
+            <div class="my-3">
+                <div id="qrCode"></div>
+                <div id="qrCodeData" data-url="@Model.AuthenticatorUri"></div>
+            </div>
+            <strong>Clave manual:</strong>
+            <code class="d-block p-2 mt-1" style="background:#1e1e2e; letter-spacing:3px;">
+                @Model.SharedKey
+            </code>
+        </li>
+        <li class="mb-2">
+            Ingresa el código de 6 dígitos que muestra tu app:
+            <form method="post" class="mt-2">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+                <div class="input-group" style="max-width:250px;">
+                    <input asp-for="Input.Code"
+                           class="form-control bg-dark text-white border-secondary"
+                           autocomplete="one-time-code"
+                           placeholder="000000"
+                           maxlength="7" />
+                    <button type="submit" class="btn btn-primary">Verificar</button>
+                </div>
+                <span asp-validation-for="Input.Code" class="text-danger"></span>
+            </form>
+        </li>
+    </ol>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScripts" />
+    <script type="text/javascript" src="~/lib/qrcodejs/qrcode.min.js"></script>
+    <script type="text/javascript">
+        new QRCode(document.getElementById("qrCode"), {
+            text: document.getElementById("qrCodeData").getAttribute("data-url"),
+            width: 200,
+            height: 200
+        });
+    </script>
+}

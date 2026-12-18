@@ -1,0 +1,32 @@
+@page
+@model PrimeVideoApp.Areas.Identity.Pages.Account.Manage.TwoFactorAuthenticationModel
+@{
+    ViewData["Title"] = "Autenticación de dos factores";
+}
+
+<h2 style="color:#00d4ff;">🔐 Autenticación de Dos Factores (2FA)</h2>
+
+@if (TempData["StatusMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["StatusMessage"]</div>
+}
+
+<div class="card p-4" style="max-width:500px;">
+    @if (Model.Is2faEnabled)
+    {
+        <p class="text-success">✅ La autenticación de dos factores está <strong>habilitada</strong>.</p>
+        <a asp-page="./ResetAuthenticatorKey" class="btn btn-outline-warning btn-sm mb-2">
+            🔄 Restablecer app autenticadora
+        </a>
+        <a asp-page="./GenerateRecoveryCodes" class="btn btn-outline-secondary btn-sm">
+            🔑 Generar códigos de recuperación
+        </a>
+    }
+    else
+    {
+        <p class="text-warning">⚠️ La autenticación de dos factores está <strong>deshabilitada</strong>.</p>
+        <a asp-page="./EnableAuthenticator" class="btn btn-primary">
+            📱 Configurar aplicación autenticadora
+        </a>
+    }
+</div>

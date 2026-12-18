@@ -1,0 +1,52 @@
+@page
+@model PrimeVideoApp.Areas.Identity.Pages.Account.LoginModel
+@{ ViewData["Title"] = "Iniciar sesión"; }
+
+<h2 class="page-title">🔑 Iniciar sesión</h2>
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card p-4">
+            <form asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-warning small mb-3"></div>
+                <div class="mb-3">
+                    <label asp-for="Input.Email" class="form-label"></label>
+                    <input asp-for="Input.Email" class="form-control" autocomplete="username" />
+                    <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Input.Password" class="form-label"></label>
+                    <input asp-for="Input.Password" class="form-control" autocomplete="current-password" />
+                    <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                </div>
+                <div class="mb-3 form-check">
+                    <input asp-for="Input.RememberMe" class="form-check-input" />
+                    <label asp-for="Input.RememberMe" class="form-check-label text-muted small">Recordarme</label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+            </form>
+            <hr />
+            <div class="text-center">
+                <a asp-page="./Register" class="small">¿No tienes cuenta? Regístrate</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <p class="text-muted small mb-2">Usuarios de prueba:</p>
+            <div class="mb-2">
+                <span class="badge bg-danger mb-1">Administrador</span><br>
+                <code class="small">admin@primevideo.com</code><br>
+                <code class="small">Admin@123!</code>
+            </div>
+            <hr />
+            <div>
+                <span class="badge bg-secondary mb-1">Consulta</span><br>
+                <code class="small">consulta@primevideo.com</code><br>
+                <code class="small">Consulta@123!</code>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScripts" /> }

@@ -1,0 +1,43 @@
+@page
+@model PrimeVideoApp.Areas.Identity.Pages.Account.Manage.IndexModel
+@{
+    ViewData["Title"] = "Mi Cuenta";
+}
+
+<h2 style="color:#00d4ff;">👤 Mi Cuenta</h2>
+
+@if (TempData["StatusMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["StatusMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-5">
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="text" value="@Model.Username" class="form-control bg-dark text-white border-secondary" disabled />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.PhoneNumber" class="form-label"></label>
+                <input asp-for="Input.PhoneNumber" class="form-control bg-dark text-white border-secondary" />
+                <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </form>
+    </div>
+    <div class="col-md-4 offset-md-1">
+        <div class="card p-3">
+            <h6 class="text-secondary">Seguridad</h6>
+            <a asp-page="./ChangePassword" class="btn btn-outline-warning btn-sm mb-2 w-100">🔒 Cambiar contraseña</a>
+            <a asp-page="./TwoFactorAuthentication" class="btn btn-outline-info btn-sm w-100">🔐 Autenticación 2FA</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScripts" />
+}

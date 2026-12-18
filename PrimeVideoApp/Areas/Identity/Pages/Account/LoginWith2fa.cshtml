@@ -1,0 +1,32 @@
+@page
+@model PrimeVideoApp.Areas.Identity.Pages.Account.LoginWith2faModel
+@{
+    ViewData["Title"] = "Autenticación de dos factores";
+}
+
+<h2 style="color:#00d4ff;">🔐 Verificación en dos pasos</h2>
+<p class="text-secondary">Tu cuenta tiene habilitado el segundo factor. Ingresa el código de tu aplicación autenticadora.</p>
+
+<div class="row">
+    <div class="col-md-5">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input asp-for="RememberMe" type="hidden" />
+            <div class="mb-3">
+                <label asp-for="Input.TwoFactorCode" class="form-label"></label>
+                <input asp-for="Input.TwoFactorCode" class="form-control bg-dark text-white border-secondary"
+                       autocomplete="one-time-code" inputmode="numeric" maxlength="7" />
+                <span asp-validation-for="Input.TwoFactorCode" class="text-danger"></span>
+            </div>
+            <div class="mb-3 form-check">
+                <input asp-for="Input.RememberMachine" class="form-check-input" />
+                <label asp-for="Input.RememberMachine" class="form-check-label">Recordar este dispositivo</label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Verificar</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScripts" />
+}
